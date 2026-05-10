@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mainak Ghosh — Elite Political Strategist</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* Elite Nationalist Palette */
+    --saffron: #FF671F;
+    --saffron-glow: rgba(255, 103, 31, 0.15);
+    --navy: #0A192F;
+    --navy-light: #112240;
+    --green: #046A38;
+    --gold: #D4AF37;
+    --gold-dim: rgba(212, 175, 55, 0.3);
+    
+    --bg-alabaster: #FAFAFA;
+    --bg-white: #FFFFFF;
+    --bg-paper: #F3F4F6;
+    
+    --text-dark: #0F172A;
+    --text-mut: #475569;
+    
+    --border-light: #E2E8F0;
+    --shadow-float: 0 10px 25px -5px rgba(10, 25, 47, 0.08);
+    --shadow-hover: 0 20px 40px -10px rgba(255, 103, 31, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  /* Top Tricolor Bar */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 4px;
+    background: linear-gradient(to right, var(--saffron) 0%, var(--saffron) 33.3%, #ffffff 33.3%, #ffffff 66.6%, var(--green) 66.6%, var(--green) 100%);
+    z-index: 9999;
+  }
+
+  body {
+    background-color: var(--bg-alabaster);
+    color: var(--text-dark);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+    background-image: linear-gradient(rgba(10, 25, 47, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(10, 25, 47, 0.02) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  h1, h2, h3 { font-family: 'Cinzel', serif; }
+
+  /* ── GLASSMORPHISM NAV ── */
+  nav {
+    position: fixed; top: 4px; width: 100%; z-index: 1000;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.8rem 4%;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--navy); text-decoration: none;
+    letter-spacing: 2px;
+  }
+  .nav-logo span { color: var(--saffron); }
+  
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--navy); text-decoration: none; font-weight: 600;
+    position: relative; padding-bottom: 3px;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+    background: var(--gold); transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--saffron); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ── EXTRAORDINARY HERO ── */
+  #hero {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 110px 5% 3rem 5%;
+    position: relative;
+  }
+  .hero-watermark {
+    position: absolute; right: -2%; top: 10%;
+    font-family: 'Cinzel', serif; font-size: 30vw; font-weight: 900;
+    color: rgba(10, 25, 47, 0.03); line-height: 0.8;
+    user-select: none; pointer-events: none; z-index: 0;
+  }
+  .hero-content { max-width: 950px; position: relative; z-index: 2; }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--saffron); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem; font-weight: 700;
+  }
+  .hero-eyebrow::before { content: ''; width: 40px; height: 2px; background: var(--gold); }
+  
+  h1.hero-name {
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    font-weight: 900; line-height: 0.95;
+    color: var(--navy); margin-bottom: 1rem;
+    text-transform: uppercase; letter-spacing: -1px;
+    text-shadow: 2px 2px 0px var(--bg-white), 4px 4px 0px rgba(212, 175, 55, 0.15);
+  }
+  h1.hero-name span { color: var(--saffron); }
+  
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 2vw, 1.8rem); font-style: italic; font-weight: 700;
+    color: var(--gold); margin-bottom: 1.5rem; line-height: 1.3;
+  }
+  .hero-desc {
+    font-size: 0.95rem; line-height: 1.8; color: var(--text-mut);
+    max-width: 700px; margin-bottom: 2.5rem; font-weight: 500;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 1rem;
+    padding: 1rem 2.5rem; background: var(--navy); color: var(--bg-white);
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; font-weight: 700;
+    transition: all 0.3s; box-shadow: 0 8px 15px rgba(10, 25, 47, 0.15);
+  }
+  .hero-cta:hover { background: var(--saffron); transform: translateY(-2px); box-shadow: 0 12px 20px rgba(255, 103, 31, 0.25); }
+
+  /* Dynamic Stats Bar */
+  .hero-stat-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    margin-top: 3rem; background: var(--bg-white);
+    border: 1px solid var(--border-light); border-radius: 4px;
+    box-shadow: var(--shadow-float); position: relative; z-index: 2;
+  }
+  .stat-block {
+    padding: 1.5rem 1rem; text-align: center;
+    border-right: 1px solid var(--border-light);
+    transition: background 0.3s;
+  }
+  .stat-block:hover { background: var(--bg-alabaster); }
+  .stat-block:last-child { border-right: none; }
+  .stat-num-wrapper { display: flex; justify-content: center; align-items: baseline; gap: 2px; margin-bottom: 0.3rem; }
+  .stat-num { font-family: 'Cinzel', serif; font-size: 2.2rem; font-weight: 900; color: var(--navy); line-height: 1; }
+  .stat-suffix { font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; color: var(--saffron); }
+  .stat-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-mut); font-weight: 700; }
+
+  /* ── SECTIONS GENERAL ── */
+  section { padding: 4.5rem 5%; position: relative; }
+  .section-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--saffron); margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.8rem; font-weight: 700;
+  }
+  .section-eyebrow::before { content: '◈'; font-size: 0.9rem; color: var(--gold); }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1.1;
+    margin-bottom: 1rem; color: var(--navy); text-transform: uppercase;
+  }
+  .section-sub {
+    font-size: 0.95rem; line-height: 1.7; color: var(--text-mut);
+    max-width: 750px; margin-bottom: 2.5rem; font-weight: 500;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--bg-white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .about-text p { font-size: 1rem; line-height: 1.8; color: var(--text-dark); margin-bottom: 1.2rem; }
+  .about-text p strong { color: var(--navy); font-weight: 700; background: linear-gradient(120deg, var(--gold-dim) 0%, var(--gold-dim) 100%); background-repeat: no-repeat; background-size: 100% 30%; background-position: 0 88%; }
+
+  .skills-card {
+    background: var(--navy); color: var(--bg-white);
+    padding: 3rem 2.5rem; border-radius: 6px; position: relative;
+    box-shadow: var(--shadow-float);
+  }
+  .skills-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--saffron); }
+  .skills-card .section-eyebrow { color: var(--gold); margin-bottom: 1.5rem; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  
+  /* Living Core Expertise Items */
+  .skill-item { 
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; 
+    font-weight: 600; display: flex; align-items: center; gap: 0.8rem;
+    padding: 1rem 1.2rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    position: relative; overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: float-organic 4s ease-in-out infinite;
+  }
+  @keyframes float-organic {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  /* Shimmer sweep effect */
+  .skill-item::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transform: skewX(-20deg); transition: left 0.6s ease;
+  }
+  .skill-item:hover {
+    background: rgba(255, 103, 31, 0.1);
+    border-color: var(--saffron);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    color: var(--gold);
+    animation-play-state: paused; /* Pause float on hover */
+  }
+  .skill-item:hover::after { left: 150%; }
+  .skill-item::before { content: '■'; font-size: 0.5rem; color: var(--saffron); transition: color 0.3s; }
+  .skill-item:hover::before { color: var(--bg-white); }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden; padding: 1rem 0; background: var(--saffron);
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; animation: marquee 25s linear infinite; white-space: nowrap; width: max-content;
+  }
+  .marquee-item {
+    font-family: 'Cinzel', serif; font-size: 1.1rem; font-weight: 700;
+    color: var(--bg-white); display: flex; align-items: center; gap: 3rem;
+  }
+  .marquee-dot { color: var(--navy); font-size: 1.2rem; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg-alabaster); }
+  .timeline { position: relative; max-width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+  .timeline-item {
+    background: var(--bg-white); padding: 2rem 2.5rem; border-radius: 4px;
+    border-left: 4px solid var(--navy); box-shadow: var(--shadow-float);
+    display: grid; grid-template-columns: 280px 1fr; gap: 2rem; align-items: start;
+    transition: all 0.3s;
+  }
+  .timeline-item:hover { border-left-color: var(--saffron); transform: translateX(5px); }
+  .tl-left { border-right: 1px solid var(--border-light); padding-right: 2rem; }
+  .tl-period { font-size: 0.75rem; color: var(--saffron); font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .tl-role { font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 800; color: var(--navy); line-height: 1.2; margin-bottom: 0.5rem; }
+  .tl-org { font-size: 0.8rem; color: var(--text-mut); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+  .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .tl-bullets li { font-size: 0.9rem; line-height: 1.6; color: var(--text-dark); display: flex; gap: 0.8rem; align-items: flex-start; }
+  .tl-bullets li::before { content: '◈'; color: var(--saffron); font-size: 0.7rem; margin-top: 0.3rem; }
+
+  /* ── LEADERS (PERFECT 5-COLUMN GRID) ── */
+  #leaders { background: var(--bg-white); border-top: 1px solid var(--border-light); }
+  .leaders-grid { 
+    display: grid; 
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 1.5rem; 
+  }
+  .leader-card {
+    position: relative; overflow: hidden; border-radius: 4px; cursor: pointer;
+    background: var(--bg-white); border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-float); display: flex; flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+  .leader-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); border-color: var(--gold); }
+  .leader-image {
+    width: 100%; height: 240px; background: var(--bg-alabaster);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .leader-image img {
+    width: 100%; height: 100%; object-fit: contain; object-position: center;
+    transition: transform 0.5s ease;
+  }
+  .leader-card:hover .leader-image img { transform: scale(1.06); }
+  
+  .leader-info {
+    padding: 1.2rem 1rem; text-align: center; background: var(--bg-white);
+    border-top: 1px solid var(--border-light); flex-grow: 1; display: flex; flex-direction: column; justify-content: center;
+  }
+  .leader-name { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 800; color: var(--navy); margin-bottom: 0.4rem; line-height: 1.2; }
+  .leader-role { font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mut); line-height: 1.5; font-weight: 600; }
+  .leader-num { position: absolute; top: 0.5rem; right: 0.8rem; font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 900; color: var(--saffron); z-index: 2; opacity: 0.8; }
+
+  @media (max-width: 1200px) { .leaders-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 900px) { .leaders-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .leaders-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ── CAMPAIGNS ── */
+  #campaigns { background: var(--navy); color: var(--bg-white); }
+  #campaigns .section-title { color: var(--bg-white); }
+  #campaigns .section-sub { color: #94A3B8; }
+  
+  .campaigns-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .campaign-card {
+    background: var(--navy-light); padding: 2.5rem; border-radius: 4px;
+    border-top: 3px solid var(--gold); transition: transform 0.3s;
+  }
+  .campaign-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.4); }
+  .campaign-card.featured { grid-column: span 2; background: var(--bg-white); color: var(--text-dark); border-top-color: var(--saffron); }
+  .campaign-card.featured .campaign-name { color: var(--navy); }
+  .campaign-card.featured .metric-label { color: var(--text-mut); }
+  .campaign-card.featured .campaign-desc { color: var(--text-mut); }
+  
+  .campaign-tag {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--saffron); margin-bottom: 1rem; font-weight: 700; display: inline-block;
+    padding: 0.3rem 0.8rem; background: var(--saffron-glow); border-radius: 4px;
+  }
+  .campaign-name { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 800; color: var(--gold); line-height: 1.2; margin-bottom: 1rem; }
+  .campaign-desc { font-size: 0.9rem; line-height: 1.7; margin-bottom: 2rem; color: #CBD5E1; }
+  
+  .campaign-metrics { display: flex; gap: 2.5rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .campaign-card.featured .campaign-metrics { border-top-color: var(--border-light); }
+  .metric { display: flex; flex-direction: column; gap: 0.1rem; }
+  .metric-val { font-family: 'Cinzel', serif; font-size: 2.2rem; font-weight: 900; color: var(--saffron); line-height: 1; display: flex; align-items: baseline; }
+  .metric-label { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: #94A3B8; font-weight: 700; margin-top: 0.3rem;}
+
+  /* ── DECKS ── */
+  #decks { background: var(--bg-alabaster); }
+  .decks-list { background: var(--bg-white); border-radius: 4px; border: 1px solid var(--border-light); }
+  .deck-row {
+    display: flex; align-items: center; padding: 2rem 2.5rem;
+    border-bottom: 1px solid var(--border-light); gap: 2rem; transition: background 0.2s;
+  }
+  .deck-row:hover { background: var(--bg-paper); }
+  .deck-row:last-child { border-bottom: none; }
+  .deck-num { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 900; color: var(--gold-dim); min-width: 45px; }
+  .deck-info { flex: 1; }
+  .deck-title { font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 0.3rem; }
+  .deck-scope { font-size: 0.85rem; color: var(--text-mut); font-weight: 500; }
+  
+  .deck-actions { display: flex; align-items: center; gap: 1.5rem; }
+  .deck-badge { padding: 0.4rem 1rem; border: 1px solid var(--gold); border-radius: 4px; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 700; white-space: nowrap;}
+  .drive-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.5rem 1.2rem; border: 1px solid var(--border-light);
+    border-radius: 4px; font-size: 0.65rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--navy); text-decoration: none;
+    font-weight: 700; background: var(--bg-white); transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .drive-link:hover { background: var(--saffron); color: var(--bg-white); border-color: var(--saffron); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(255, 103, 31, 0.2); }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--bg-white); border-top: 1px solid var(--border-light); }
+  .achievements-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
+  .achievement-item {
+    padding: 1.8rem; background: var(--bg-alabaster); border-radius: 4px;
+    margin-bottom: 1rem; border-left: 3px solid var(--saffron);
+    display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03); transition: transform 0.2s;
+  }
+  .achievement-item:hover { transform: translateX(5px); }
+  .ach-icon { font-size: 2rem; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background: var(--bg-white); border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+  .ach-title { font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 800; color: var(--navy); margin-bottom: 0.3rem; }
+  .ach-desc { font-size: 0.9rem; line-height: 1.6; color: var(--text-mut); }
+
+  /* ── EDUCATION & SKILLS ── */
+  #education { background: var(--navy); color: var(--bg-white); }
+  #education .section-title { color: var(--bg-white); }
+  .edu-card {
+    padding: 3.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    background: var(--navy-light); border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .edu-degree { font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 800; color: var(--gold); line-height: 1.2; margin-bottom: 0.8rem; }
+  .edu-inst { font-size: 0.9rem; color: var(--bg-white); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+  .edu-period { font-size: 0.75rem; color: var(--saffron); font-weight: 700; letter-spacing: 0.1em; }
+  .tools-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .tool-pill { padding: 0.5rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bg-white); font-weight: 600; transition: all 0.2s; }
+  .tool-pill:hover { background: var(--saffron); border-color: var(--saffron); }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--bg-alabaster); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+  .gallery-item { position: relative; overflow: hidden; border-radius: 4px; aspect-ratio: 4/3; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.4s; }
+  .gallery-item:hover img { transform: scale(1.05); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg-white); padding: 6rem 5%; text-align: center; border-bottom: 6px solid var(--navy); }
+  .contact-info { display: flex; gap: 3rem; justify-content: center; margin: 3rem 0 3.5rem; flex-wrap: wrap; }
+  .contact-item { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; }
+  .contact-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .contact-val { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 800; color: var(--navy); }
+  .contact-cta { display: inline-flex; padding: 1.2rem 3.5rem; background: var(--saffron); color: var(--bg-white); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; font-weight: 700; border-radius: 4px; transition: all 0.3s; }
+  .contact-cta:hover { background: var(--navy); transform: translateY(-2px); }
+
+  /* Footer */
+  footer { padding: 2rem 5%; display: flex; justify-content: space-between; align-items: center; background: var(--navy); color: var(--bg-white); }
+  footer p { font-size: 0.75rem; color: #94A3B8; letter-spacing: 0.1em; font-weight: 500; text-transform: uppercase; }
+  footer span { color: var(--saffron); }
+
+  /* Animations */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Extra Responsive Adjustments */
+  @media (max-width: 900px) {
+    section { padding: 4rem 5%; }
+    #hero { padding: 100px 5% 3rem; }
+    .about-text, .edu-card { grid-template-columns: 1fr; gap: 2.5rem; }
+    .achievements-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .campaigns-grid { grid-template-columns: 1fr; }
+    .campaign-card.featured { grid-column: span 1; }
+    .timeline-item { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
+    .tl-left { border-right: none; border-bottom: 1px solid var(--border-light); padding-right: 0; padding-bottom: 1rem; }
+    .deck-row { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; }
+    .deck-actions { width: 100%; justify-content: space-between; }
+  }
+  @media (max-width: 600px) {
+    .hero-stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-block { border-bottom: 1px solid var(--border-light); }
+    .stat-block:nth-child(even) { border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">M<span>G.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Profile</a></li>
+    <li><a href="#experience">Dossier</a></li>
+    <li><a href="#leaders">Alliances</a></li>
+    <li><a href="#campaigns">Operations</a></li>
+    <li><a href="#decks">Strategy</a></li>
+    <li><a href="#contact">Communicate</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-watermark">☸</div>
+  
+  <div class="hero-content">
+    <p class="hero-eyebrow">Political Strategist & Campaign Architect</p>
+    <h1 class="hero-name">Mainak<br><span>Ghosh</span></h1>
+    <p class="hero-title">Turning data into decisions,<br>movements into mandates.</p>
+    <p class="hero-desc">
+      A seasoned political consultant with a track record of high-impact campaigns across Bengal, Bihar, and Jharkhand. Specialising in voter behaviour analysis, campaign architecture, and grassroots mobilisation — partnering with MPs, Ministers, and state leaders to engineer electoral outcomes.
+    </p>
+    <a href="#contact" class="hero-cta">Engage for Consultation</a>
+  </div>
+  
+  <div class="hero-stat-grid reveal">
+    <div class="stat-block">
+      <div class="stat-num-wrapper"><span class="stat-num counter" data-target="12">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Leaders Served</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num-wrapper"><span class="stat-num counter" data-target="5">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">States Covered</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num-wrapper"><span class="stat-num counter" data-target="2.5">0</span><span class="stat-suffix">X</span></div>
+      <div class="stat-label">Voter Engagement ↑</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num-wrapper"><span class="stat-num counter" data-target="250">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">In Depth Interviews</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num-wrapper"><span class="stat-num counter" data-target="15">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Client Presentations</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num-wrapper"><span class="stat-num counter" data-target="20">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Public Gatherings & Rallies</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-text reveal">
+    <p class="section-eyebrow">About</p>
+    <h2 class="section-title">Strategy built<br>on the ground.</h2>
+    <p>
+      I am Mainak Ghosh — a <strong>Political Strategist, Campaign Manager,</strong> and <strong>Civic Action Lead</strong> based in West Bengal. My work spans election campaigns, voter research, grassroots organisation-building, and digital political communication.
+    </p>
+    <p>
+      Holding an MBA from NMIMS Mumbai with a foundation in Anthropology, Constitution & Economics from the University of Burdwan, I bridge academic rigour with on-ground execution. I believe winning campaigns are built on <strong>data, narrative, and people</strong>.
+    </p>
+    <p>
+      From building Jansuraaj's organisational structure from scratch to leading civic action campaigns under Inclusive Dialogue, my roles have consistently demanded both strategic vision and operational excellence.
+    </p>
+  </div>
+  <div class="skills-card reveal" style="animation-delay:0.1s">
+    <p class="section-eyebrow">Core Expertise</p>
+    <div class="skills-grid">
+      <div class="skill-item" style="animation-delay: 0.1s">Campaign Strategy</div>
+      <div class="skill-item" style="animation-delay: 0.3s">Voter Behaviour Analysis</div>
+      <div class="skill-item" style="animation-delay: 0.2s">Electoral Research</div>
+      <div class="skill-item" style="animation-delay: 0.4s">Political Messaging</div>
+      <div class="skill-item" style="animation-delay: 0.3s">Booth Level Analysis</div>
+      <div class="skill-item" style="animation-delay: 0.5s">Crisis Management</div>
+      <div class="skill-item" style="animation-delay: 0.4s">Digital Campaign Mgmt</div>
+      <div class="skill-item" style="animation-delay: 0.6s">Influencer Management</div>
+      <div class="skill-item" style="animation-delay: 0.5s">Client Presentations</div>
+      <div class="skill-item" style="animation-delay: 0.7s">Competitive Analysis</div>
+      <div class="skill-item" style="animation-delay: 0.6s">Grassroots Mobilisation</div>
+      <div class="skill-item" style="animation-delay: 0.8s">Narrative Architecture</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Campaign Strategy <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Voter Insights <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Electoral Research <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Crisis Management <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Political Messaging <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Data Analytics <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Booth Analysis <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Digital Campaigns <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Grassroots Mobilisation <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Campaign Strategy <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Voter Insights <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Electoral Research <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Crisis Management <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Political Messaging <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Data Analytics <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Booth Analysis <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Digital Campaigns <span class="marquee-dot">◈</span></span>
+    <span class="marquee-item">Grassroots Mobilisation <span class="marquee-dot">◈</span></span>
+  </div>
+</div>
+
+<section id="experience">
+  <p class="section-eyebrow">Career</p>
+  <h2 class="section-title">Professional Dossier</h2>
+  <p class="section-sub">Roles across political consulting, civic action, and data strategy — each demanding sharp analytical thinking and decisive leadership.</p>
+
+  <div class="timeline">
+    
+    <div class="timeline-item reveal">
+      <div class="tl-left">
+        <p class="tl-period">Jul 2025 — Present</p>
+        <p class="tl-org">Inclusive Dialogue</p>
+      </div>
+      <div>
+        <p class="tl-role">Lead — Civic Action Campaign</p>
+        <ul class="tl-bullets">
+          <li>Designed and led end-to-end civic action campaigns, overseeing operations, outreach, and digital engagement across West Bengal.</li>
+          <li>Developed political/social journals, campaign narratives, and advisory inputs to shape public discourse and guide clients.</li>
+          <li>Managed social media strategy, ad campaigns, and creative/media teams; supervised campaign playbooks used across multiple projects.</li>
+          <li>Conducted data-driven audience research to decode sentiment, measure impact, and optimise campaign strategies in real time.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="tl-left">
+        <p class="tl-period">Nov 2024 — Apr 2025</p>
+        <p class="tl-org">Jan Suraaj Fellowship<br>(Prashant Kishore)</p>
+      </div>
+      <div>
+        <p class="tl-role">Senior Field Associate</p>
+        <ul class="tl-bullets">
+          <li>Engineered Jansuraaj's grassroots foundation — built the organisational network from State level to Panchayat across Bihar.</li>
+          <li>Managed election campaigns across two assembly constituencies, driving outreach and mobilisation.</li>
+          <li>Led Jansuraaj Vistaar Campaign: door-to-door outreach taking the party's mission and ideology directly to voters.</li>
+          <li>Organised Sangathan Udhghosna, Samikhsha Baithak, and Iftaar Party events, strengthening community ties.</li>
+          <li>Shaped campaign messaging and policy initiatives aligned with Jan Suraaj's founding vision.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="tl-left">
+        <p class="tl-period">Jun 2023 — Nov 2024</p>
+        <p class="tl-org">Arikap Consultants Pvt. Ltd.</p>
+      </div>
+      <div>
+        <p class="tl-role">Campaign Manager</p>
+        <ul class="tl-bullets">
+          <li>Directed company operations, managing a team of 20 employees and 60 volunteers, driving a 30% increase in campaign efficiency.</li>
+          <li>Executed targeted booth-level analysis that boosted voter turnout by 25% in key demographics.</li>
+          <li>Led strategic planning that elevated campaign performance, resulting in a 40% increase in brand visibility and engagement.</li>
+          <li>Deployed marketing strategies increasing candidate-voter engagement by 50%, directly improving campaign success rates.</li>
+          <li>Authored survey and booth analysis reports for Dilip Ghosh (Medinipur Lok Sabha), Nishith Pramanik (Cooch Behar), Shantanu Thakur (Bangaon), and others.</li>
+          <li>Achieved a 35% growth in campaign reach and 30% improvement in voter alignment with campaign messaging.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="tl-left">
+        <p class="tl-period">Feb 2023 — May 2023</p>
+        <p class="tl-org">Trainity</p>
+      </div>
+      <div>
+        <p class="tl-role">Data Analyst Trainee</p>
+        <ul class="tl-bullets">
+          <li>Analysed datasets on loans, movies, and brand ads for actionable insights.</li>
+          <li>Improved staffing strategy, reducing call abandonment rates.</li>
+          <li>Collaborated on SQL case studies and advanced statistical methods.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="leaders">
+  <p class="section-eyebrow">Network</p>
+  <h2 class="section-title">Leaders I've<br>Partnered With</h2>
+  <p class="section-sub">
+    Across party lines and ideologies — BJP, AITC, JMM, AIMIM, Jan Suraaj — I have provided strategic counsel and campaign architecture to leaders at the forefront of Indian politics.
+  </p>
+
+  <div class="leaders-grid">
+    <div class="leader-card reveal"><div class="leader-num">01</div><div class="leader-image"><img src="E:\Portfolio HTML\images\dilip_ghosh.jpg.jpg" alt="Dilip Ghosh"></div><div class="leader-info"><div class="leader-name">Dilip Ghosh</div><div class="leader-role">Former MP, Medinipur Lok Sabha<br>Ex-State President, BJP West Bengal</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">02</div><div class="leader-image"><img src="E:\Portfolio HTML\images\Shri_Chirag_Paswan.jpg" alt="Chirag Paswan"></div><div class="leader-info"><div class="leader-name">Chirag Paswan</div><div class="leader-role">Cabinet Minister, Government of India<br>LJP (Ram Vilas)</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">03</div><div class="leader-image"><img src="E:\Portfolio HTML\images\Prashant_Kishor.jpg" alt="Prashant Kishore"></div><div class="leader-info"><div class="leader-name">Prashant Kishore</div><div class="leader-role">Founder, Jan Suraaj Party, Bihar<br>India's foremost Political Strategist</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">04</div><div class="leader-image"><img src="E:\Portfolio HTML\images\Md_Sohaib.jpg" alt="Md Sohaib"></div><div class="leader-info"><div class="leader-name">Md Sohaib</div><div class="leader-role">Member of Legislative Assembly, Bihar</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">05</div><div class="leader-image"><img src="E:\Portfolio HTML\images\AIMIM.jpg" alt="AIMIM — Bihar"></div><div class="leader-info"><div class="leader-name">AIMIM — Bihar</div><div class="leader-role">2025 Bihar Assembly Elections<br>Simanchal: Won 2 of 3 Seats</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">06</div><div class="leader-image"><img src="E:\Portfolio HTML\images\R_S_Patel.jpg" alt="Dr. R.S. Patel"></div><div class="leader-info"><div class="leader-name">Dr. R.S. Patel</div><div class="leader-role">National Secretary<br>Sardar Sena</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">07</div><div class="leader-image"><img src="E:\Portfolio HTML\images\Nishith_Pramanik.jpg" alt="Nishith Pramanik"></div><div class="leader-info"><div class="leader-name">Nishith Pramanik</div><div class="leader-role">Ex-Deputy Minister<br>Government of India</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">08</div><div class="leader-image"><img src="E:\Portfolio HTML\images\shantanu_thakur.jpg" alt="Shantanu Thakur"></div><div class="leader-info"><div class="leader-name">Shantanu Thakur</div><div class="leader-role">MP, Bangaon Lok Sabha<br>West Bengal</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">09</div><div class="leader-image"><img src="E:\Portfolio HTML\images\dr_sarkar.jpg" alt="Dr. Debashish Sarkar"></div><div class="leader-info"><div class="leader-name">Dr. Debashish Sarkar</div><div class="leader-role">ADDA Mayor's Representative<br>Block VP, Asansol South (AITC)</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">10</div><div class="leader-image"><img src="E:\Portfolio HTML\images\K_N_Mandi.JPG" alt="Kalendranath Mandi"></div><div class="leader-info"><div class="leader-name">Kalendranath Mandi</div><div class="leader-role">Zila Parishad Member, Purulia<br>Bangabhusan Awardee</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">11</div><div class="leader-image"><img src="E:\Portfolio HTML\images\Nazmul_haq.jpg" alt="Nazmul Hoque"></div><div class="leader-info"><div class="leader-name">Nazmul Hoque</div><div class="leader-role">Bangabhusan Awardee<br>State Secretary, TMC Minority Cell</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">12</div><div class="leader-image"><img src="E:\Portfolio HTML\images\Sharadwat_Mukherjee.jpg" alt="Dr. Sharadwat Mukhopadhyay"></div><div class="leader-info"><div class="leader-name">Dr. Sharadwat Mukhopadhyay</div><div class="leader-role">Winning BJP Candidate<br>116 Bidhannagar Vidhan Sabha</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">13</div><div class="leader-image"><img src="E:\Portfolio HTML\images\Atindranath_Mandal.jpg" alt="Dr. Atindranath Mandal"></div><div class="leader-info"><div class="leader-name">Dr. Atindranath Mandal</div><div class="leader-role">AITC Candidate<br>92 Kalyani Vidhan Sabha</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">14</div><div class="leader-image"><img src="E:\Portfolio HTML\images\Ajoy_jana.jpg" alt="Ajoy Jana"></div><div class="leader-info"><div class="leader-name">Ajoy Jana</div><div class="leader-role">BJP District Vice President, Midnapore Organizational Committee</div></div></div>
+    <div class="leader-card reveal"><div class="leader-num">15</div><div class="leader-image"><img src="E:\Portfolio HTML\images\Dolly.jpg" alt="Mrs. Dolly Das"></div><div class="leader-info"><div class="leader-name">Mrs. Dolly Das</div><div class="leader-role">Renowned Social Worker, Founder of DBapi Biriyani, Barrackpore</div></div></div>
+  </div>
+</section>
+
+<section id="campaigns">
+  <p class="section-eyebrow">Projects</p>
+  <h2 class="section-title">Campaign Highlights</h2>
+  <p class="section-sub">A selection of high-impact campaigns led or supervised, spanning elections, civic action, and party-building.</p>
+
+  <div class="campaigns-grid">
+    
+    <div class="campaign-card featured reveal">
+      <div class="campaign-tag">General Election 2024 · Project in Charge</div>
+      <h3 class="campaign-name">Lok Sabha 2024 — Multi-Constituency Campaign</h3>
+      <p class="campaign-desc">
+        As Project In Charge at Arikap Consultants, directed full-scale campaign operations across Medinipur, Cooch Behar, Bangaon, and Madhubani constituencies. Managed 20 employees and 60 volunteers; authored booth-level and survey reports that directly informed election-day strategy for Dilip Ghosh, Nishith Pramanik, Shantanu Thakur, and Abdul Bari Siddiqui.
+      </p>
+      <div class="campaign-metrics">
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="30">0</span>%</div><div class="metric-label">Efficiency Gain</div></div>
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="25">0</span>%</div><div class="metric-label">Turnout Boost</div></div>
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="50">0</span>%</div><div class="metric-label">Engagement ↑</div></div>
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="4">0</span></div><div class="metric-label">Constituencies</div></div>
+      </div>
+    </div>
+
+    <div class="campaign-card reveal">
+      <div class="campaign-tag">Bihar Assembly · 2025</div>
+      <h3 class="campaign-name">AIMIM — Simanchal Winning Campaign</h3>
+      <p class="campaign-desc">
+        Strategic consulting for AIMIM's 2025 Bihar Assembly Elections in Simanchal region — Kochadhaman, Balrampur, and Amore. Delivered data-driven voter targeting and messaging resulting in winning 2 of 3 contested seats.
+      </p>
+      <div class="campaign-metrics">
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="2">0</span>/3</div><div class="metric-label">Seats Won</div></div>
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="3">0</span></div><div class="metric-label">Constituencies</div></div>
+      </div>
+    </div>
+
+    <div class="campaign-card reveal">
+      <div class="campaign-tag">Party Building · Nov 2024 – Apr 2025</div>
+      <h3 class="campaign-name">Jan Suraaj — Sangathan from Scratch</h3>
+      <p class="campaign-desc">
+        As Senior Field Associate for Prashant Kishore's Jan Suraaj Party, built the organisational structure from State to Panchayat level. Led the Jansuraaj Vistaar Campaign across hundreds of villages through D2D outreach, recruited members, and organised large-scale party events.
+      </p>
+      <div class="campaign-metrics">
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="150">0</span>+</div><div class="metric-label">In Depth Interview ↑</div></div>
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="450">0</span>+</div><div class="metric-label">Party Joinings ↑</div></div>
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="75">0</span>+</div><div class="metric-label">Jansuraaj Sambad Sabha ↑</div></div>
+      </div>
+    </div>
+
+    <div class="campaign-card reveal">
+      <div class="campaign-tag">Sardar Sena · Organisation Building</div>
+      <h3 class="campaign-name">Project Sardar Sena — Associate Strategist</h3>
+      <p class="campaign-desc">
+        Built the internal structure of Sardar Sena from scratch for Dr. R.S. Patel. Conducted voter behaviour analysis, performed data mining, crafted speeches, and presented strategic research findings in client meetings. Enabled a 350% expansion of the supporter base.
+      </p>
+      <div class="campaign-metrics">
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="350">0</span>%</div><div class="metric-label">Supporter Growth</div></div>
+      </div>
+    </div>
+
+    <div class="campaign-card reveal">
+      <div class="campaign-tag">Bandwan Assembly, Purulia · 2025-26</div>
+      <h3 class="campaign-name">Pashe Achi Bandwan</h3>
+      <p class="campaign-desc">
+        Managed the full campaign for Kalendranath Mandi (Santal poet, novelist, Dainy Movement revolutionary, and disciple of Mahasweta Devi). Created the impactful “Unnoyoner Panchali” in Santali language, aligning community aspirations with government development programs. The campaign successfully positioned him to receive the Bangabhushan Award from Chief Minister Mamata Banerjee.
+      </p>
+      <div class="campaign-metrics">
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="2">0</span>M+</div><div class="metric-label">Social Media Viwership</div></div>
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="15">0</span>+</div><div class="metric-label">Watch Hour</div></div>
+      </div>
+    </div>
+
+    <div class="campaign-card featured reveal">
+      <div class="campaign-tag">Inclusive Dialogue · 2024–2025</div>
+      <h3 class="campaign-name">Civic Action Campaigns — Lead Strategist</h3>
+      <p class="campaign-desc">
+        As Lead at Inclusive Dialogue, supervised the creation and execution of campaign playbooks, narrative strategies, digital creatives, and careerographs for clients including Dr. Debasish Sarkar (2.7M views, 7200 followers), Nazmul Hoque (Bangabhusan, 186K views), Ajoy Jana (193K views), Dr. Atindra Nath Mandal (1.2M total views), Laboni Jangi (CPIML Liberation), Sayantika Banerjee (MLA, Baranagar), Rekha Patra (BJP), Kunal Sarangi (JMM), Smt. Dolly Das, Kalendranath Mandi, and more. Also produced the INC-Bengal Narrative Strategy deck and JMM Winning Strategy (100 Days Campaign).
+      </p>
+      <div class="campaign-metrics">
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="5.7">0</span>M+</div><div class="metric-label">Views (Single Client)</div></div>
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="8">0</span>+</div><div class="metric-label">Client Campaigns</div></div>
+        <div class="metric"><div class="metric-val"><span class="counter" data-target="275">0</span>%</div><div class="metric-label">More Digital Reach ↑</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="decks">
+  <p class="section-eyebrow">Strategic Output</p>
+  <h2 class="section-title">Strategy Decks<br>Prepared</h2>
+  <p class="section-sub">
+    Comprehensive research-driven strategy documents prepared under my supervision — serving as electoral roadmaps for party organisations and district leaderships.
+  </p>
+
+  <div class="decks-list">
+    <div class="deck-row reveal">
+      <div class="deck-num">01</div>
+      <div class="deck-info">
+        <div class="deck-title">BJP State Winning Strategy — Bengal</div>
+        <div class="deck-scope">Post-mandate analysis · 180-day gameplan · Assembly-level breakdown · Vision 2026</div>
+      </div>
+      <div class="deck-actions">
+        <div class="deck-badge">State Level</div>
+        </div>
+    </div>
+    <div class="deck-row reveal">
+      <div class="deck-num">02</div>
+      <div class="deck-info">
+        <div class="deck-title">Bankura District INC Deck</div>
+        <div class="deck-scope">District-level analysis · Constituency profiling · Voter demographic mapping</div>
+      </div>
+      <div class="deck-actions">
+        <div class="deck-badge">District Level</div>
+      </div>
+    </div>
+    <div class="deck-row reveal">
+      <div class="deck-num">03</div>
+      <div class="deck-info">
+        <div class="deck-title">Dhanbad Municipal Corporation Deck</div>
+        <div class="deck-scope">Ward-level strategy · Urban voter analysis · Campaign execution framework</div>
+      </div>
+      <div class="deck-actions">
+        <div class="deck-badge">State Level</div>
+      </div>
+    </div>
+    <div class="deck-row reveal">
+      <div class="deck-num">04</div>
+      <div class="deck-info">
+        <div class="deck-title">INC-Bengal Narrative Strategy Deck</div>
+        <div class="deck-scope">Central narrative theme · Digital MVB · UI/UX political positioning · Campaign logo & literature</div>
+      </div>
+      <div class="deck-actions">
+        <div class="deck-badge">Party Level</div>
+      </div>
+    </div>
+    <div class="deck-row reveal">
+      <div class="deck-num">05</div>
+      <div class="deck-info">
+        <div class="deck-title">Campaign Playbook — Inclusive Dialogue</div>
+        <div class="deck-scope">OTT of Strategy · Campaign as Product · Call to Action · Leader's Bandwidth framework</div>
+      </div>
+      <div class="deck-actions">
+        <div class="deck-badge">Consulting Product</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <p class="section-eyebrow">Impact</p>
+  <h2 class="section-title">Key Achievements</h2>
+  <div class="achievements-wrap">
+    <div>
+      <p class="section-sub">A career defined by measurable outcomes — from booth-level wins to state-wide strategy shifts.</p>
+    </div>
+    <div>
+      <div class="achievement-item reveal">
+        <div class="ach-icon">⚡</div>
+        <div>
+          <div class="ach-title">AIMIM Bihar 2025 — 2 of 3 Seats Won</div>
+          <div class="ach-desc">Provided strategic consulting for AIMIM's Simanchal campaign. Delivered targeted voter segmentation and messaging that secured victories in Kochadhaman and Balrampur/Amore constituencies.</div>
+        </div>
+      </div>
+      <div class="achievement-item reveal">
+        <div class="ach-icon">🏗</div>
+        <div>
+          <div class="ach-title">Built Jansuraaj Sangathan from Zero</div>
+          <div class="ach-desc">Engineered the party's organisational foundation from State to Panchayat level for Prashant Kishore's Jan Suraaj Party, enabling a 350% increase in the supporter base in under 6 months.</div>
+        </div>
+      </div>
+      <div class="achievement-item reveal">
+        <div class="ach-icon">📊</div>
+        <div>
+          <div class="ach-title">200% Voter Engagement via Behaviour Analysis</div>
+          <div class="ach-desc">Delivered a detailed voter behaviour analysis for Project Sardar Sena that led to a 200% increase in voter engagement through data-driven targeting and advanced teamwork.</div>
+        </div>
+      </div>
+      <div class="achievement-item reveal">
+        <div class="ach-icon">📱</div>
+        <div>
+          <div class="ach-title">2.7M+ Views — Single Client Digital Campaign</div>
+          <div class="ach-desc">Led the digital strategy for Dr. Debasish Sarkar's campaign achieving 2.7M total views, 7200 followers, 23K average impressions, and 72K average reach under Inclusive Dialogue.</div>
+        </div>
+      </div>
+      <div class="achievement-item reveal">
+        <div class="ach-icon">🗳</div>
+        <div>
+          <div class="ach-title">Lok Sabha 2024 — 25% Turnout Boost</div>
+          <div class="ach-desc">Executed targeted booth-level analysis across 4 Lok Sabha constituencies that directly boosted voter turnout by 25% in key demographic segments, shaping election outcomes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <p class="section-eyebrow">Education & Tools</p>
+  <h2 class="section-title">Academic Foundation</h2>
+  <div class="edu-card reveal">
+    <div>
+      <div class="edu-degree">Masters of Business Administration</div>
+      <div class="edu-inst">Narsee Monjee Institute of Management Studies (NMIMS), Mumbai</div>
+      <div class="edu-period">June 2022 — July 2024</div>
+      <p style="font-size:0.95rem; color:#CBD5E1; margin-top:1rem; line-height:1.7;">
+        Specialisation: Information Technology & Service Management<br>
+        Thesis: <em>"A Study of the Impact of Digital Payments on Daily Life"</em>
+      </p>
+      <hr style="margin:1.5rem 0; border:none; border-top:1px solid rgba(255,255,255,0.1);">
+      <div class="edu-degree" style="font-size:1.4rem;">Undergraduate</div>
+      <div class="edu-inst">University of Burdwan</div>
+      <p style="font-size:0.9rem; color:#94A3B8;">Anthropology, Constitution & Economics</p>
+    </div>
+    <div>
+      <p style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--saffron); margin-bottom:1.2rem; font-weight:700;">Tools & Technologies</p>
+      <div class="tools-grid">
+        <span class="tool-pill">MySQL</span>
+        <span class="tool-pill">Power BI</span>
+        <span class="tool-pill">Tableau</span>
+        <span class="tool-pill">Excel</span>
+        <span class="tool-pill">Google Slides</span>
+        <span class="tool-pill">MS PowerPoint</span>
+        <span class="tool-pill">Automation AI</span>
+      </div>
+      <p style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--saffron); margin: 2rem 0 1.2rem; font-weight:700;">Languages</p>
+      <div class="tools-grid">
+        <span class="tool-pill">English</span>
+        <span class="tool-pill">Bengali</span>
+        <span class="tool-pill">Hindi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <p class="section-eyebrow">Visuals</p>
+  <h2 class="section-title">Moments from<br>the Ground</h2>
+  <p class="section-sub">A glimpse into field operations, rallies, analytics, and strategy sessions.</p>
+  
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\21.png" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\20.png" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\19.png" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\1.JPG" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\2.JPG" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\6.jpeg" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\11.jpeg" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\8.jpeg" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\10.jpeg" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\16.jpeg" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\9.jpeg" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\12.jpeg" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\3.JPG" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\18.jpeg" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\14.jpeg" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\4.JPG" alt="Gallery"></div>
+    <div class="gallery-item"><img src="E:\Portfolio HTML\Gallery\13.jpeg" alt="Gallery"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-eyebrow" style="justify-content:center;">Get In Touch</p>
+  <h2 class="section-title" style="margin-bottom:0;">Let's build the</h2>
+  <h2 class="section-title" style="color:var(--saffron);">winning campaign.</h2>
+
+  <div class="contact-info">
+    <div class="contact-item">
+      <span class="contact-label">Phone</span>
+      <span class="contact-val">+91 8617462501</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Email</span>
+      <span class="contact-val">mainakghosh623@gmail.com</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Location</span>
+      <span class="contact-val">Bolpur, West Bengal</span>
+    </div>
+  </div>
+  <a href="mailto:mainakghosh623@gmail.com" class="contact-cta">Send a Message</a>
+</section>
+
+<footer>
+  <p>© 2026 Mainak Ghosh. Political Strategist & Campaign Architect.</p>
+  <p><span>Bolpur, West Bengal</span> · +91 8617462501</p>
+</footer>
+
+<script>
+  // Advanced Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Robust Animated Number Counter for Stats (Fixes the freeze bug)
+  const counters = document.querySelectorAll('.counter');
+  
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        const counter = entry.target;
+        const target = parseFloat(counter.getAttribute('data-target'));
+        const duration = 1500; // 1.5 seconds animation
+        const frameRate = 1000 / 60; // 60fps
+        const totalFrames = Math.round(duration / frameRate);
+        let currentFrame = 0;
+        
+        const isFloat = target % 1 !== 0;
+        
+        const updateCount = () => {
+          currentFrame++;
+          const progress = currentFrame / totalFrames;
+          const currentCount = target * progress;
+          
+          if(currentFrame < totalFrames) {
+            counter.innerText = isFloat ? currentCount.toFixed(1) : Math.ceil(currentCount);
+            requestAnimationFrame(updateCount);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        
+        updateCount();
+        counterObserver.unobserve(counter);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  counters.forEach(counter => counterObserver.observe(counter));
+</script>
+</body>
+</html>
